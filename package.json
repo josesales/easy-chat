@@ -3,13 +3,15 @@
   "version": "1.0.0",
   "description": "",
   "engines": {
-    "node": "14.17.0"
+    "node": "14.17.0",
+    "npm": "9.8.1"
   },
   "main": "index.js",
   "scripts": {
-    "client": "cd client && npm start",
+    "client": "cd client && NODE_OPTIONS=--openssl-legacy-provider npm start",
     "server": "nodemon server/src/server.js",
-    "build": "cd client && npm run build",
+    "prebuild": "npm ci --prefix client",
+    "build": "cd client && NODE_OPTIONS=--openssl-legacy-provider npm run build",
     "dev": "concurrently --kill-others-on-fail \"npm run server\" \"npm run client\"",
     "start": "cd server/src && node server.js"
   },
